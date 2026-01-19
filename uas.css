@@ -79,6 +79,98 @@ body { background: var(--bg); color: var(--blood); overflow-x: hidden; }
     padding: 10px 0; /* Perkecil padding di mobile agar hemat ruang */
 }
 
+/* Dark Mode Variables */
+body.dark-theme {
+    --bg: #1a1a1a;
+    --white: #2d2d2d;
+    --blood: #3d0b03; /* Warna maroon yang lebih gelap */
+    --tan: #e5ddb3;   /* Warna tan yang sedikit lebih terang agar kontras */
+    --pink: #382c2a;  /* Pengganti background pink agar tidak menyilaukan */
+}
+
+/* Penyesuaian spesifik untuk Dark Mode */
+body.dark-theme .product-card, 
+body.dark-theme .form-wrapper, 
+body.dark-theme .contact-card, 
+body.dark-theme .review-item,
+body.dark-theme .sidebar {
+    background-color: #2d2d2d;
+    color: #f3d8ce; /* Warna teks lembut */
+}
+
+body.dark-theme .product-card h3,
+body.dark-theme .review-item strong,
+body.dark-theme .form-title,
+body.dark-theme .input-group label {
+    color: var(--tan);
+}
+
+body.dark-theme .input-group input, 
+body.dark-theme .input-group textarea {
+    background-color: #1a1a1a;
+    color: white;
+    border-color: #444;
+}
+
+/* Dark Mode Variables & Fixes */
+body.dark-theme {
+    --bg: #1a1a1a;
+    --white: #2d2d2d;
+    --blood: #4a0d02; 
+    --tan: #e5ddb3;   
+    --pink: #2a2221;  
+    color: #f0e6d2; /* Warna teks utama (paragraf) jadi krem terang */
+}
+
+/* Memastikan teks di dalam section tetap terlihat */
+body.dark-theme .section, 
+body.dark-theme p, 
+body.dark-theme .about-section p {
+    color: #d1c791; /* Warna tan lembut untuk paragraf */
+}
+
+/* Judul H2 agar lebih menonjol */
+body.dark-theme h2, 
+body.dark-theme h3 {
+    color: var(--tan) !important;
+}
+
+/* Kartu Produk dan Review */
+body.dark-theme .product-card, 
+body.dark-theme .review-item,
+body.dark-theme .form-wrapper,
+body.dark-theme .sidebar {
+    background-color: #262626;
+    border: 1px solid #3d3d3d;
+}
+
+body.dark-theme .p-info p,
+body.dark-theme .review-item p {
+    color: #cccccc; /* Warna teks deskripsi produk */
+}
+
+/* Input Form */
+body.dark-theme .input-group input, 
+body.dark-theme .input-group textarea {
+    background-color: #121212;
+    color: #ffffff;
+    border: 1px solid #4a0d02;
+}
+
+/* Perbaikan kontras harga */
+body.dark-theme .price {
+    color: #a3a847; /* Moss yang lebih terang agar kontras */
+}
+
+body.dark-theme .bg-soft {
+    background: #251d1c; /* Warna section background yang gelap namun hangat */
+}
+
+/* Transisi halus saat pindah mode */
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
 @media (max-width: 768px) {
     .nav-container {
         padding: 0 20px; /* Kurangi padding samping */

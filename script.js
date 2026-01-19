@@ -44,3 +44,27 @@ function handleOrder(e) {
     document.getElementById('success-popup').style.display = 'flex';
     e.target.reset();
 }
+
+function toggleDarkMode() {
+    const body = document.body;
+    const icon = document.getElementById('dark-icon');
+    
+    body.classList.toggle('dark-theme');
+    
+    // Ubah ikon saat diklik
+    if (body.classList.contains('dark-theme')) {
+        icon.innerText = '☀️'; // Ikon matahari untuk kembali ke light mode
+        localStorage.setItem('theme', 'dark'); // Simpan pilihan user
+    } else {
+        icon.innerText = '🌙'; // Ikon bulan untuk masuk ke dark mode
+        localStorage.setItem('theme', 'light');
+    }
+}
+
+// Cek preferensi pengguna saat halaman dimuat
+window.onload = function() {
+    if (localStorage.getItem('theme') === 'dark') {
+        document.body.classList.add('dark-theme');
+        document.getElementById('dark-icon').innerText = '☀️';
+    }
+}
