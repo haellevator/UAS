@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAS Olivia Agatha</title>
+    <link rel="stylesheet" href="uas.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="welcome-popup" class="overlay">
+        <div class="popup-content">
+            <h3>Welcome to Whisk & Willow</h3>
+            <p>Handcrafted Layers. Naturally Inspired.</p>
+            <button class="btn-primary" onclick="closePopup('welcome-popup')">Step into the Whisk</button>
+        </div>
+    </div>
+
+    <div id="success-popup" class="overlay" style="display:none;">
+        <div class="popup-content">
+            <div style="font-size: 3rem;">🍞</div>
+            <h3>Order Received!</h3>
+            <p>Our team will reach out to you via WhatsApp shortly to confirm your order and finalize the details.</p>
+            <button class="btn-primary" onclick="closePopup('success-popup')">Perfect!</button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">WHISK&WILLOW</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Menu</a></li>
+                <li><a href="#order">Order</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li class="cart-trigger" onclick="toggleCart()">🛒 <span id="cart-count">0</span></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div id="cart-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Your Selection</h3>
+            <span onclick="toggleCart()" style="cursor:pointer; font-size: 2rem;">×</span>
+        </div>
+        <div id="cart-items-container"></div>
+        <div class="cart-footer">
+            <div class="total-row"><span>Total:</span><span id="cart-total">Rp 0</span></div>
+            <button class="btn-primary checkout-btn" style="width:100%">Checkout Now</button>
+        </div>
+    </div>
+
+    <header id="home" class="hero-carousel">
+        <div class="carousel-container">
+            <div class="slide active">
+                <img src="https://images.unsplash.com/photo-1623334044303-241021148842?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Pastry">
+                <div class="hero-overlay">
+                    <div class="hero-content">
+                        <h1>Freshly Baked</h1>
+                        <p>Premium artisan pastries, delivered fresh from our oven every single day.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1737681158327-5b6179b68dbb?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Toast">
+                <div class="hero-overlay">
+                    <div class="hero-content">
+                        <h1>Quality Crafted</h1>
+                        <p>Masterfully handmade with premium ingredients and time-honored techniques.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1675005881989-9455fd3780c6?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Toast">
+                <div class="hero-overlay">
+                    <div class="hero-content">
+                        <h1>Daily Indulgence</h1>
+                        <p>Elevate your morning ritual with the perfect crunch of our golden layers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="section about-section">
+        <div class="container text-center">
+            <h2 class="reveal">Our Signature Story</h2> <br><br>
+            <p class="reveal"><b>The Rhythm of the Whisk At Whisk & Willow</b>, <br> we believe that the finest things in life take time. It begins with the gentle rhythm of the whisk and the selection of honest, premium ingredients. Like the willow tree that stands graceful and patient, our pastries are a testament to the beauty of slow crafting and the art of the perfect bake. <br><br>
+
+<b>Nature’s Finest</b>,  <br> Humanly Crafted Our kitchen is where tradition meets a modern, earthy soul. From the deep, rich warmth of our maroon glazes to the golden crunch of our artisan crusts, every piece is shaped by hand. We don't just bake bread; we cultivate flavors that are as bold as they are delicate, ensuring that every bite tells a story of passion and precision. <br><br>
+
+<b>A Sanctuary of Flavor In the rush of every day</b>, <br> we offer you a sanctuary. A place where the aroma of fresh yeast and toasted pecans invites you to slow down. Whether you’re here for your morning ritual or an afternoon indulgence, Whisk & Willow is your home for pastries that are as beautiful to look at as they are to taste. <br><br><br>
+
+<b>Whisked with Love. Rooted in Quality.</b></p>
+        </div>
+    </section>
+
+    <section id="products" class="section bg-soft">
+        <div class="container">
+            <h2 class="text-center reveal">Daily Favorites</h2>
+            <div class="product-grid">
+                <div class="product-card reveal">
+                    <img src="https://i.pinimg.com/1200x/e1/7f/75/e17f75244469b0f155420204e0f28069.jpg" alt="Almond Croissant">
+                    <div class="p-info">
+                        <h3>Almond Croissant</h3>
+                        <p>Buttery, flaky layers filled with sweet almond cream and topped with toasted flakes.</p>
+                        <span class="price">Rp 42.000</span>
+                        <button class="btn-primary" onclick="addToCart('Almond Croissant', 35000)">Add</button>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <img src="https://i.pinimg.com/1200x/2b/c5/4a/2bc54ab609fc9d71785c17a39fb2587e.jpg" alt="Avocado Toast">
+                    <div class="p-info">
+                        <h3>Avocado Toast</h3>
+                        <p>Fresh smashed avocado on toasted sourdough, seasoned to perfection.</p>
+                        <span class="price">Rp 65.000</span>
+                        <button class="btn-primary" onclick="addToCart('Avocado Toast', 48000)">Add</button>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <img src="https://i.pinimg.com/1200x/df/3f/d4/df3fd4c9c1220ffe2997648b3a93bbbb.jpg" alt="Berry Danish">
+                    <div class="p-info">
+                        <h3>Berry Danish</h3>
+                        <p>Crisp, golden pastry cradling a tart and sweet medley of forest berries.</p>
+                        <span class="price">Rp 32.000</span>
+                        <button class="btn-primary" onclick="addToCart('Berry Danish', 32000)">Add</button>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <img src="https://i.pinimg.com/1200x/f6/1d/1a/f61d1a45348d43d7484aafd12cdfc30a.jpg" alt="Cinnamon Roll">
+                    <div class="p-info">
+                        <h3>Cinnamon Roll</h3>
+                        <p>Soft, pillowy dough swirled with aromatic cinnamon and topped with velvet icing.</p>
+                        <span class="price">Rp 38.000</span>
+                        <button class="btn-primary" onclick="addToCart('Cinnamon Roll', 30000)">Add</button>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <img src="https://i.pinimg.com/1200x/58/5b/b7/585bb77bcceae48e050e6184395334bf.jpg" alt="Garlic Cheese">
+                    <div class="p-info">
+                        <h3>Garlic Cheese</h3>
+                        <p>The ultimate savory treat: bold garlic butter meets melted premium cheese.</p>
+                        <span class="price">Rp 40.000</span>
+                        <button class="btn-primary" onclick="addToCart('Garlic Cheese', 38000)">Add</button>
+                    </div>
+                </div>
+                <div class="product-card reveal">
+                    <img src="https://i.pinimg.com/736x/48/cc/64/48cc64f25a94000e2f2d56a2f0065143.jpg" alt="Pain Chocolat">
+                    <div class="p-info">
+                        <h3>Pain au Chocolat</h3>
+                        <p>A French classic featuring buttery puff pastry wrapped around rich dark chocolate.</p>
+                        <span class="price">Rp 38.000</span>
+                        <button class="btn-primary" onclick="addToCart('Pain au Chocolat', 35000)">Add</button>
+                    </div>
+                </div>
+                 <div class="product-card reveal">
+                    <img src="https://i.pinimg.com/1200x/f2/19/d3/f219d35878746ff8d004a7a04049a427.jpg" alt="Cinnamon Roll">
+                    <div class="p-info">
+                        <h3>Lemon Cream Cheese Cruffins</h3>
+                        <p>A croissant-muffin hybrid filled with zesty lemon curd and silky cream cheese.</p>
+                        <span class="price">Rp 45.000</span>
+                        <button class="btn-primary" onclick="addToCart('Cinnamon Roll', 30000)">Add</button>
+                    </div>
+                </div>
+                 <div class="product-card reveal">
+                    <img src="https://i.pinimg.com/1200x/ec/c1/6c/ecc16ca8321dd727f5707eb0989064e2.jpg" alt="Cinnamon Roll">
+                    <div class="p-info">
+                        <h3>Pistachio-Rose Swedish Cinnamon Knots</h3>
+                        <p>An elegant twist on a classic, featuring floral rose notes and crunchy pistachios.</p>
+                        <span class="price">Rp 48.000</span>
+                        <button class="btn-primary" onclick="addToCart('Cinnamon Roll', 30000)">Add</button>
+                    </div>
+                </div>
+                 <div class="product-card reveal">
+                    <img src="https://i.pinimg.com/1200x/3d/75/71/3d7571bfe0171c695b6d2ae75611728b.jpg" alt="Cinnamon Roll">
+                    <div class="p-info">
+                        <h3>Maple Pecan Sticky Buns</h3>
+                        <p>Gooey, caramelized maple glaze with toasted pecans—pure comfort in every bite.</p>
+                        <span class="price">Rp 45.000</span>
+                        <button class="btn-primary" onclick="addToCart('Cinnamon Roll', 30000)">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="order" class="section">
+        <div class="container">
+            <div class="form-wrapper reveal">
+                <h2 class="text-center form-title">Order Information</h2>
+                <form onsubmit="handleOrder(event)">
+                    <div class="form-grid">
+                        <div class="input-group"><label>Full Name</label><input type="text" required></div>
+                        <div class="input-group"><label>Address</label><input type="text" required></div>
+                        <div class="input-group"><label>WhatsApp</label><input type="tel" required></div>
+                        <div class="input-group"><label>Email</label><input type="email" required></div>
+                        <div class="input-group full-width"><label>Special Notes (Optional)</label><textarea></textarea></div>
+                    </div>
+                    <div class="text-center" style="margin-top: 30px;">
+                        <button type="submit" class="btn-primary">Place Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section bg-soft">
+        <div class="container">
+            <h2 class="text-center reveal" style="margin-bottom: 40px;">Find Us</h2>
+            <div class="contact-card reveal">
+                <div class="map-side">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15864.123456789!2d106.816666!3d-6.2!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTInMDAuMCJTIDEwNiw1MScwMC4wIkU!5e0!3m2!1sen!2sid!4v1234567890" loading="lazy"></iframe>
+                </div>
+                <div class="socmed-side">
+                    <div class="soc-box"><h4>Instagram</h4><p>@whiskandwillow</p></div>
+                    <div class="soc-box"><h4>WhatsApp</h4><p>+62 812-3456-7890</p></div>
+                    <div class="soc-box"><h4>Baking Hours</h4><p>07:00 - 21:00 WIB</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="section">
+        <div class="container">
+            <h2 class="text-center reveal">Customer Feedback</h2>
+            <div class="review-grid">
+                <div class="review-item reveal"><img src="https://i.pinimg.com/1200x/09/06/f3/0906f351e53189d409a46c42c4a134f7.jpg" alt="u"><div><strong>Sarah</strong><p>"You can really taste the quality of the butter in every layer. The croissants are incredibly flaky and light. It’s rare to find a bakery that balances tradition and flavor so perfectly. A must-visit for any pastry lover!"</p></div></div>
+                <div class="review-item reveal"><img src="https://i.pinimg.com/736x/3d/4f/15/3d4f150e9f1001cab14d9f3512d024e4.jpg" alt="u"><div><strong>Rachel</strong><p>"There’s something magical about Whisk & Willow. Their Swedish knots are a dream, and the aroma when you step inside is heavenly. It’s my favorite spot for a little daily indulgence. Truly the best in town!"</p></div></div>
+                 <div class="review-item reveal"><img src="https://i.pinimg.com/1200x/72/7d/14/727d14204d7bc8ad6106d014a79a2f4a.jpg" alt="u"><div><strong>Vanessa</strong><p>"I love that they use natural ingredients. You can tell nothing is mass-produced. The sourdough has the perfect tang, and the berry tarts taste like they were just picked from the garden. Fresh, authentic, and beautiful."</p></div></div>
+                  <div class="review-item reveal"><img src="https://i.pinimg.com/1200x/ff/02/c2/ff02c24813b23c35175e949b22de8587.jpg" alt="u"><div><strong>Lauren</strong><p>"The attention to detail is insane! Not only are the pastries delicious, but they are also pieces of art. The Maroon and Gold branding on their boxes makes it feel like you're receiving a luxury gift. Simply stunning"</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Whisk & Willow. Handcrafted Layers. Naturally Inspired.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
